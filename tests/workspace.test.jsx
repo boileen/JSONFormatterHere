@@ -25,3 +25,15 @@ it('allows the panel divider to be moved by keyboard', () => {
   fireEvent.keyDown(screen.getByRole('separator', { name: 'Resize input and output panels' }), { key: 'ArrowRight' })
   expect(onSplit).toHaveBeenCalledWith(55)
 })
+
+it('switches between mobile panels without unmounting their contents', () => {
+  render(<WorkspacePanels mobileSwitcher><WorkspacePanel title="Input JSON"><textarea aria-label="Source" defaultValue="sample" /></WorkspacePanel><WorkspacePanel title="Result"><p>Converted output</p></WorkspacePanel></WorkspacePanels>)
+  const input = screen.getByRole('button', { name: 'Input' })
+  const output = screen.getByRole('button', { name: 'Output' })
+  expect(input).toHaveAttribute('aria-pressed', 'true')
+  fireEvent.click(output)
+  expect(output).toHaveAttribute('aria-pressed', 'true')
+  expect(document.getElementById(output.getAttribute('aria-controls'))).toHaveClass('is-active')
+  fireEvent.click(input)
+  expect(screen.getByLabelText('Source')).toHaveValue('sample')
+})
