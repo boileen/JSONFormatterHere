@@ -223,7 +223,7 @@ body {
 .workspace-panel-content { min-width: 0; overflow: auto; padding: 1rem; }
 .workspace-status { border-top: 1px solid var(--border); padding: 0.75rem 1rem; background: var(--hover); }
 .workspace-status-top { border-top: 0; border-bottom: 1px solid var(--border); }
-.workspace-status-content { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; font-size: 0.875rem; }
+.workspace-status-content { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; font-size: 0.9375rem; }
 .workspace-message { font-weight: 600; }
 .workspace-message.status-invalid { color: #b91c1c; }
 .workspace-message.status-valid { color: #166534; }

@@ -11,8 +11,8 @@ export function Workspace({ title, description, toolbar, status, children, focus
       </div>
       <div className="workspace-surface">
         {toolbar && <div className="workspace-toolbar" role="group" aria-label={`${title} controls`}>{toolbar}</div>}
+        {status && <div className="workspace-status workspace-status-top">{status}</div>}
         {children}
-        {status && <div className="workspace-status">{status}</div>}
       </div>
     </section>
   )
