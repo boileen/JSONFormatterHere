@@ -1,8 +1,6 @@
-// Registry loaders are inert until every P0 tool passes the release gate.
-// These modules are also used by the isolated assessment build.
-// Opt-in only: ordinary builds must not bundle unreleased tool workspaces.
-// The environment flag alone does not bypass the 30-tool release-status gate.
-export const toolLoaders = import.meta.env?.VITE_ENABLE_LAUNCH === 'true' ? {
+﻿// Tool workspace loaders. Public exposure is still controlled by the registry
+// release/launch gates (all 30 P0 tools must be release-ready together).
+export const toolLoaders = {
   'json-formatter': () => import('../tools/json/FormatterPreview.jsx'),
   'json-validator': () => import('../tools/json/ValidatorPreview.jsx'),
   'json-repair': () => import('../tools/json/RepairPreview.jsx'),
@@ -33,4 +31,4 @@ export const toolLoaders = import.meta.env?.VITE_ENABLE_LAUNCH === 'true' ? {
   'color-picker': () => import('../tools/more/ColorPickerPreview.jsx'),
   'qr-generator': () => import('../tools/more/QrGeneratorPreview.jsx'),
   'color-contrast-checker': () => import('../tools/more/ContrastCheckerPreview.jsx'),
-} : {}
+}

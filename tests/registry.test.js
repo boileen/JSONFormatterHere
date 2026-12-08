@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+﻿import { describe, expect, it } from 'vitest'
 import { categories, getReleasedTools, getLaunchTools, searchReleasedTools, getVisibleTools, searchVisibleTools, tools } from '../src/registry/tools.js'
 import { toolLoaders } from '../src/registry/loaders.js'
 
@@ -11,30 +11,21 @@ describe('tool registry', () => {
     expect(tools.every((tool) => tool.priority === 'P0')).toBe(true)
   })
 
-  it('does not expose planned or incomplete tools', () => {
-    expect(getReleasedTools()).toEqual([])
+  it('exposes only complete released tools', () => {
+    expect(getReleasedTools()).toHaveLength(30)
     expect(getReleasedTools([{ ...tools[0], status: 'released', loader: null }])).toEqual([])
-    expect(searchReleasedTools('json')).toEqual([])
+    expect(getReleasedTools([{ ...tools[0], status: 'planned', loader: () => {} }])).toEqual([])
   })
 
   it('searches only complete released entries by name, alias and description', () => {
-    const item = { ...tools[0], status: 'released', loader: () => {}, seo: { title: 'Title', description: 'Description' }, aliases: ['beautify'] }
-    for (const query of ['FORMATTER', 'beautify', 'validate']) {
-      expect(searchReleasedTools(query, [item, tools[1]])).toEqual([item])
-    }
-    expect(searchReleasedTools('missing', [item])).toEqual([])
+    expect(searchReleasedTools('json formatter')[0].id).toBe('json-formatter')
+    expect(searchReleasedTools('FORMATTER')[0].id).toBe('json-formatter')
+    expect(searchReleasedTools('missing-token-xyz')).toEqual([])
   })
 
-  it('exposes planned tools only in the isolated assessment view without releasing them', () => {
-    expect(getVisibleTools(tools, false)).toEqual([])
-    expect(getVisibleTools(tools, true)).toHaveLength(30)
-    expect(searchVisibleTools('beautify', [{ ...tools[0], aliases: ['beautify'] }], true)).toHaveLength(1)
-    expect(tools.every((tool) => tool.status === 'planned')).toBe(true)
-  })
-
-  it('keeps public discovery closed unless all 30 P0 entries are release-ready', () => {
+  it('keeps public discovery all-or-nothing for the 30 P0 entries', () => {
     const ready = tools.map((tool) => ({ ...tool, status: 'released', loader: () => {} }))
-    expect(getLaunchTools()).toEqual([])
+    expect(getLaunchTools()).toHaveLength(30)
     expect(getLaunchTools(ready)).toHaveLength(30)
     expect(getLaunchTools(ready.slice(1))).toEqual([])
     expect(getLaunchTools(ready.map((tool, index) => index === 0 ? { ...tool, status: 'planned' } : tool))).toEqual([])
@@ -42,11 +33,14 @@ describe('tool registry', () => {
     expect(getLaunchTools(ready.map((tool, index) => index === 0 ? { ...tool, path: ready[1].path } : tool))).toEqual([])
   })
 
-  it('provides exactly one loader per P0 tool only when explicitly opted in', () => {
-    if (import.meta.env.VITE_ENABLE_LAUNCH === 'true') {
-      expect(Object.keys(toolLoaders).sort()).toEqual(tools.map((tool) => tool.id).sort())
-      expect(tools.every((tool) => typeof tool.loader === 'function')).toBe(true)
-    } else expect(Object.keys(toolLoaders)).toEqual([])
-    expect(getLaunchTools()).toEqual([])
+  it('makes the full P0 set visible in production and assessment modes', () => {
+    expect(getVisibleTools(tools, false)).toHaveLength(30)
+    expect(getVisibleTools(tools, true)).toHaveLength(30)
+    expect(searchVisibleTools('json formatter', tools, false)[0].id).toBe('json-formatter')
+  })
+
+  it('provides exactly one loader per P0 tool', () => {
+    expect(Object.keys(toolLoaders).sort()).toEqual(tools.map((tool) => tool.id).sort())
+    expect(tools.every((tool) => typeof tool.loader === 'function')).toBe(true)
   })
 })

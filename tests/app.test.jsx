@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+﻿import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import App from '../src/App.jsx'
 import { MemoryRouter } from 'react-router-dom'
@@ -9,17 +9,17 @@ function renderApp(path = '/') {
   return render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>)
 }
 
-describe('development foundation', () => {
-  it('identifies the site and clearly states that the tools are not ready', () => {
+describe('app shell', () => {
+  it('shows the released app shell on the home route', () => {
     renderApp()
 
     expect(screen.getByRole('link', { name: /JSONFormatterHere/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('The toolbox is being built.')
-    expect(screen.getByText(/tools will appear here once/i)).toBeInTheDocument()
+    expect(screen.queryByText('The toolbox is being built.')).not.toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: 'Blog' }).length).toBeGreaterThan(0)
   })
 
   it('switches between light and dark', () => {
-    const { container } = renderApp()
+    const { container } = renderApp('/all-tools')
     const app = container.querySelector('.app')
 
     expect(app).toHaveAttribute('data-theme', 'light')
@@ -39,7 +39,7 @@ describe('development foundation', () => {
     }
 
     try {
-      renderApp()
+      renderApp('/all-tools')
       const trigger = screen.getByRole('button', { name: /search tools/i })
       trigger.focus()
       fireEvent.click(trigger)
@@ -53,15 +53,15 @@ describe('development foundation', () => {
     }
   })
 
-  it('renders category directories without exposing planned tools', () => {
+  it('renders category directories with released tools', () => {
     renderApp('/json-tools')
     expect(screen.getByRole('heading', { level: 1, name: 'JSON Tools' })).toBeInTheDocument()
-    expect(within(screen.getByRole('main')).getByText('No tools have been released yet.')).toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: 'JSON Repair' })).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'JSON Repair' })).toBeInTheDocument()
+    expect(screen.queryByText('No tools have been released yet.')).not.toBeInTheDocument()
   })
 
-  it('shows a not-found page for unfinished and unknown routes', () => {
-    renderApp('/json-repair')
+  it('shows a not-found page for unknown routes', () => {
+    renderApp('/not-a-real-route')
     expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
   })
 })

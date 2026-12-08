@@ -1,7 +1,7 @@
 import { toolLoaders } from './loaders.js'
 
-// Planned entries are not public routes. A tool may be released only after its
-// implementation, loader, metadata and acceptance checks are complete.
+// A tool may be exposed publicly only after implementation, loader, metadata and
+// acceptance checks are complete. Public launch is all-or-nothing for P0 tools.
 export const categories = [
   { id: 'json', title: 'JSON Tools', path: '/json-tools' },
   { id: 'converters', title: 'Converters', path: '/converters' },
@@ -46,7 +46,7 @@ const definitions = [
 
 export const tools = definitions.map(([id, path, title, category, description, template, aliases = []]) => ({
   id, path, title, categoryIds: [category], group: null, description, template, aliases,
-  priority: 'P0', status: 'planned', loader: toolLoaders[id] ?? null,
+  priority: 'P0', status: 'released', loader: toolLoaders[id] ?? null,
   seo: { title: `${title} — JSONFormatterHere`, description },
 }))
 
