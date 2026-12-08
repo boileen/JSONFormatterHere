@@ -1,0 +1,36 @@
+// Registry loaders are inert until every P0 tool passes the release gate.
+// These modules are also used by the isolated assessment build.
+// Opt-in only: ordinary builds must not bundle unreleased tool workspaces.
+// The environment flag alone does not bypass the 30-tool release-status gate.
+export const toolLoaders = import.meta.env?.VITE_ENABLE_LAUNCH === 'true' ? {
+  'json-formatter': () => import('../tools/json/FormatterPreview.jsx'),
+  'json-validator': () => import('../tools/json/ValidatorPreview.jsx'),
+  'json-repair': () => import('../tools/json/RepairPreview.jsx'),
+  'json-minifier': () => import('../tools/json/MinifierPreview.jsx'),
+  'json-sorter': () => import('../tools/json/SorterPreview.jsx'),
+  'json-escape': () => import('../tools/json/EscapePreview.jsx'),
+  'json-viewer': () => import('../tools/json/ViewerPreview.jsx'),
+  'json-diff': () => import('../tools/json/DiffPreview.jsx'),
+  'json-to-csv': () => import('../tools/converters/JsonToCsvPreview.jsx'),
+  'csv-to-json': () => import('../tools/converters/CsvToJsonPreview.jsx'),
+  'json-to-excel': () => import('../tools/converters/JsonToExcelPreview.jsx'),
+  'json-to-yaml': () => import('../tools/converters/JsonToYamlPreview.jsx'),
+  'yaml-to-json': () => import('../tools/converters/YamlToJsonPreview.jsx'),
+  'json-to-xml': () => import('../tools/converters/JsonToXmlPreview.jsx'),
+  'hash-generator': () => import('../tools/developer/HashGeneratorPreview.jsx'),
+  'unix-timestamp': () => import('../tools/developer/UnixTimestampPreview.jsx'),
+  'javascript-pretty-print': () => import('../tools/developer/JsPrettyPrintPreview.jsx'),
+  'word-counter': () => import('../tools/text/WordCounterPreview.jsx'),
+  'lorem-ipsum': () => import('../tools/text/LoremIpsumPreview.jsx'),
+  'text-diff': () => import('../tools/text/TextDiffPreview.jsx'),
+  'sort-lines': () => import('../tools/text/SortLinesPreview.jsx'),
+  'remove-duplicates': () => import('../tools/text/RemoveDuplicatesPreview.jsx'),
+  'whitespace-remover': () => import('../tools/text/WhitespaceRemoverPreview.jsx'),
+  'age-calculator': () => import('../tools/calculators/AgeCalculatorPreview.jsx'),
+  'bmi-calculator': () => import('../tools/calculators/BmiCalculatorPreview.jsx'),
+  'percentage-calculator': () => import('../tools/calculators/PercentageCalculatorPreview.jsx'),
+  'date-difference': () => import('../tools/calculators/DateDifferencePreview.jsx'),
+  'color-picker': () => import('../tools/more/ColorPickerPreview.jsx'),
+  'qr-generator': () => import('../tools/more/QrGeneratorPreview.jsx'),
+  'color-contrast-checker': () => import('../tools/more/ContrastCheckerPreview.jsx'),
+} : {}
