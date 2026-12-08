@@ -64,7 +64,7 @@ export default function QrGeneratorPreview() {
     <>
       <Workspace
         title="QR Code Generator"
-        description={<>Generate QR codes locally in your browser. <span className="preview-note">Development preview — not released.</span></>}
+        description={<>Generate QR codes locally in your browser.</>}
         toolbar={<>
           <Button className="button-primary" onClick={() => void generate()} disabled={status === 'busy'}><QrCode size={15} aria-hidden="true" />Generate QR</Button>
           <Button onClick={download} disabled={!dataUrl}><Download size={15} aria-hidden="true" />Download PNG</Button>

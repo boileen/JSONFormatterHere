@@ -26,7 +26,7 @@ export default function LoremIpsumPreview() {
   async function copyOutput() { try { if (!output) throw new Error(); await navigator.clipboard.writeText(output); setNotice('Text copied.') } catch { setNotice('Could not copy.') } }
 
   return (<>
-    <Workspace title="Lorem Ipsum Generator" description={<>Generate placeholder text locally. <span className="preview-note">Development preview — not released.</span></>} toolbar={<>
+    <Workspace title="Lorem Ipsum Generator" description={<>Generate placeholder text locally.</>} toolbar={<>
       <label htmlFor="lorem-count">Paragraphs</label>
       <input id="lorem-count" className="button" type="number" min="1" max="20" value={count} onChange={(e) => { setCount(e.target.value); setOutput(''); setNotice('') }} style={{ width: 90 }} />
       <Button className="button-primary" onClick={generate}>Generate</Button>

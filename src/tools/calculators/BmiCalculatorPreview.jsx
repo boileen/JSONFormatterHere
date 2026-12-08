@@ -26,7 +26,7 @@ export default function BmiCalculatorPreview() {
   }
 
   return (<>
-    <Workspace title="BMI Calculator" description={<>Calculate body mass index locally. <span className="preview-note">Development preview — not released.</span></>} toolbar={<Button className="button-primary" onClick={run}>Calculate BMI</Button>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className="workspace-message status-empty">{result?.error || 'BMI is a general screening measure, not a diagnosis.'}</span></div>}>
+    <Workspace title="BMI Calculator" description={<>Calculate body mass index locally.</>} toolbar={<Button className="button-primary" onClick={run}>Calculate BMI</Button>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className="workspace-message status-empty">{result?.error || 'BMI is a general screening measure, not a diagnosis.'}</span></div>}>
       <div style={{ padding: '1rem', display: 'grid', gap: '1rem', maxWidth: 480 }}>
         <label>Height (cm)<input className="button" style={{ width: '100%', marginTop: 4 }} type="number" min="1" value={heightCm} onChange={(e) => { setHeightCm(e.target.value); setResult(null) }} /></label>
         <label>Weight (kg)<input className="button" style={{ width: '100%', marginTop: 4 }} type="number" min="1" value={weightKg} onChange={(e) => { setWeightKg(e.target.value); setResult(null) }} /></label>

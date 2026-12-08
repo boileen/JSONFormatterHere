@@ -167,7 +167,7 @@ export default function FormatterPreview({ createClient = createJsonClient }) {
 
   return (
     <>
-    <Workspace title="JSON Formatter & Validator" focused={focused} description={<>Format, validate, repair, minify and explore JSON in your browser. <span className="preview-note">Development preview - not released.</span></>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter' && (mode === 'escape' || source.trim())) { event.preventDefault(); void run('format') } }} toolbar={<>
+    <Workspace title="JSON Formatter & Validator" focused={focused} description={<>Format, validate, repair, minify and explore JSON in your browser.</>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter' && (mode === 'escape' || source.trim())) { event.preventDefault(); void run('format') } }} toolbar={<>
       <label htmlFor="json-preview-mode">Mode</label>
       <select id="json-preview-mode" className="button" value={mode} onChange={(event) => { invalidateOptions(); setMode(event.target.value) }}>
         <option value="json">JSON</option><option value="escape">Escape text</option><option value="unescape">Unescape JSON string</option>

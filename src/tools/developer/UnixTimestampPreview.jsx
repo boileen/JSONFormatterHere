@@ -36,7 +36,7 @@ export default function UnixTimestampPreview() {
   }
 
   return (<>
-    <Workspace title="Unix Timestamp Converter" description={<>Convert Unix timestamps and dates locally. <span className="preview-note">Development preview — not released.</span></>} toolbar={<>
+    <Workspace title="Unix Timestamp Converter" description={<>Convert Unix timestamps and dates locally.</>} toolbar={<>
       <Button className="button-primary" onClick={useNow}><Clock3 size={15} aria-hidden="true" />Use Current Time</Button>
     </>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className="workspace-message status-empty">{notice || `Current UTC time: ${formatDate(now)}`}</span></div>}>
       <div style={{ padding: '1rem', display: 'grid', gap: '1rem' }}>

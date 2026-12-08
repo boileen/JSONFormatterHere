@@ -18,7 +18,7 @@ export default function WordCounterPreview() {
   const [source, setSource] = useState('')
   const s = stats(source)
   return (<>
-    <Workspace title="Word Counter" description={<>Count words, characters, and lines locally. <span className="preview-note">Development preview — not released.</span></>} toolbar={<Button onClick={() => setSource('')}><Trash2 size={15} aria-hidden="true" />Clear</Button>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className="workspace-message status-empty">Counts update as you type.</span></div>}>
+    <Workspace title="Word Counter" description={<>Count words, characters, and lines locally.</>} toolbar={<Button onClick={() => setSource('')}><Trash2 size={15} aria-hidden="true" />Clear</Button>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className="workspace-message status-empty">Counts update as you type.</span></div>}>
       <div style={{ padding: '1rem', display: 'grid', gap: '1rem' }}>
         <WorkspacePanel title="Text input"><CodeEditor label="Text input" value={source} onChange={setSource} /></WorkspacePanel>
         <div className="card" style={{ padding: '1rem' }} aria-label="Text statistics">

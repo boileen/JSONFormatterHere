@@ -22,7 +22,7 @@ export default function WhitespaceRemoverPreview() {
   async function copyOutput() { try { if (!output) throw new Error(); await navigator.clipboard.writeText(output); setNotice('Copied.') } catch { setNotice('Could not copy.') } }
 
   return (<>
-    <Workspace title="Whitespace Remover" description={<>Clean up spaces, line breaks, and empty lines locally. <span className="preview-note">Development preview — not released.</span></>} toolbar={<>
+    <Workspace title="Whitespace Remover" description={<>Clean up spaces, line breaks, and empty lines locally.</>} toolbar={<>
       <label htmlFor="ws-mode">Mode</label>
       <select id="ws-mode" className="button" value={mode} onChange={(e) => { setMode(e.target.value); setOutput(''); setNotice('') }}>
         <option value="trim-lines">Trim each line</option>

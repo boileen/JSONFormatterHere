@@ -81,7 +81,7 @@ export default function RepairPreview({ createClient = createJsonClient }) {
 
   return (
     <>
-    <Workspace title="JSON Repair" description={<>Generate a reviewable repair candidate for malformed JSON. <span className="preview-note">Development preview — not released.</span></>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter' && source.trim()) { event.preventDefault(); void run() } }} toolbar={<>
+    <Workspace title="JSON Repair" description={<>Generate a reviewable repair candidate for malformed JSON.</>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter' && source.trim()) { event.preventDefault(); void run() } }} toolbar={<>
       <Button className="button-primary" onClick={() => run()} disabled={!source.trim() || result.status === 'busy'}><Wrench size={15} aria-hidden="true" />Repair JSON</Button>
       {(result.status === 'busy') && <Button onClick={() => { revision.current++; client.current?.cancel(); setResult({ status: 'empty' }); setNotice('Repair cancelled. Your input is unchanged.') }}>Cancel</Button>}
     </>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className={`workspace-message status-${result.status === 'repaired' ? 'valid' : result.status}`}>{notice || message}</span></div>}>

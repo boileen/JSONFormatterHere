@@ -37,7 +37,7 @@ export default function ColorPickerPreview() {
   async function copy(text) { try { await navigator.clipboard.writeText(text); setNotice(`Copied ${text}`) } catch { setNotice('Could not copy.') } }
 
   return (<>
-    <Workspace title="Color Picker" description={<>Pick a color and copy common formats locally. <span className="preview-note">Development preview — not released.</span></>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className="workspace-message status-empty">{!parsed ? 'Enter a valid 3- or 6-digit hex color.' : notice || 'Choose a color.'}</span></div>}>
+    <Workspace title="Color Picker" description={<>Pick a color and copy common formats locally.</>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className="workspace-message status-empty">{!parsed ? 'Enter a valid 3- or 6-digit hex color.' : notice || 'Choose a color.'}</span></div>}>
       <div style={{ padding: '1rem', display: 'grid', gap: '1rem', maxWidth: 560 }}>
         <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
           <label style={{ display: 'grid', gap: 6 }}>Pick color<input type="color" value={safeHex} onChange={(e) => { setHex(e.target.value); setNotice('') }} style={{ width: 72, height: 44, padding: 0, border: '1px solid var(--border)', borderRadius: 8, background: 'transparent' }} /></label>

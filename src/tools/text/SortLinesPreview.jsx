@@ -27,7 +27,7 @@ export default function SortLinesPreview() {
   async function copyOutput() { try { if (!output) throw new Error(); await navigator.clipboard.writeText(output); setNotice('Copied.') } catch { setNotice('Could not copy.') } }
 
   return (<>
-    <Workspace title="Sort Lines" description={<>Sort text lines locally. <span className="preview-note">Development preview — not released.</span></>} toolbar={<>
+    <Workspace title="Sort Lines" description={<>Sort text lines locally.</>} toolbar={<>
       <label htmlFor="sort-order">Order</label><select id="sort-order" className="button" value={order} onChange={(e) => { setOrder(e.target.value); setOutput(''); setNotice('') }}><option value="asc">A–Z</option><option value="desc">Z–A</option></select>
       <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><input type="checkbox" checked={caseSensitive} onChange={(e) => { setCaseSensitive(e.target.checked); setOutput(''); setNotice('') }} />Case sensitive</label>
       <Button className="button-primary" onClick={run}><ArrowDownAZ size={15} aria-hidden="true" />Sort Lines</Button>

@@ -57,7 +57,7 @@ export default function HashGeneratorPreview() {
   async function copyOutput() { try { if (!output) throw new Error(); await navigator.clipboard.writeText(output); setNotice('Hash copied.') } catch { setNotice('Could not copy.') } }
 
   return (<>
-    <Workspace title="Hash Generator" description={<>Generate cryptographic hashes locally. <span className="preview-note">Development preview — not released.</span></>} toolbar={<>
+    <Workspace title="Hash Generator" description={<>Generate cryptographic hashes locally.</>} toolbar={<>
       <label htmlFor="hash-algo">Algorithm</label>
       <select id="hash-algo" className="button" value={algo} onChange={(e) => { setAlgo(e.target.value); invalidate() }}>{ALGOS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>
       <Button className="button-primary" onClick={() => void run()} disabled={status === 'busy'}><Hash size={15} aria-hidden="true" />Generate Hash</Button>

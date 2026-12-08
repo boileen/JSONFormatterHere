@@ -37,7 +37,7 @@ export default function DiffPreview({ createClient = createJsonClient }) {
   if (result.rightDuplicates?.length) dupWarnings.push(`Right has ${result.rightDuplicates.length} duplicate key occurrence(s).`)
 
   return (<>
-    <Workspace title="JSON Diff" description={<>Compare two JSON documents by structure and values. <span className="preview-note">Development preview — not released.</span></>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); void run() } }} toolbar={<>
+    <Workspace title="JSON Diff" description={<>Compare two JSON documents by structure and values.</>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); void run() } }} toolbar={<>
       <Button className="button-primary" onClick={() => run()} disabled={result.status === 'busy' || (!left.trim() && !right.trim())}><GitCompareArrows size={15} aria-hidden="true" />Compare JSON</Button>
       <Button onClick={() => { setLeft(LEFT); setRight(RIGHT); clearResult() }}><FileJson size={15} aria-hidden="true" />Load Sample</Button>
       <Button onClick={() => { setLeft(''); setRight(''); clearResult() }}><Trash2 size={15} aria-hidden="true" />Clear</Button>

@@ -35,7 +35,7 @@ export default function ContrastCheckerPreview() {
   }
 
   return (<>
-    <Workspace title="Contrast Checker" description={<>Check color contrast against WCAG thresholds locally. <span className="preview-note">Development preview — not released.</span></>} toolbar={<Button className="button-primary" onClick={run}>Check Contrast</Button>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className="workspace-message status-empty">{notice || 'Enter foreground and background colors.'}</span></div>}>
+    <Workspace title="Contrast Checker" description={<>Check color contrast against WCAG thresholds locally.</>} toolbar={<Button className="button-primary" onClick={run}>Check Contrast</Button>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className="workspace-message status-empty">{notice || 'Enter foreground and background colors.'}</span></div>}>
       <div style={{ padding: '1rem', display: 'grid', gap: '1rem', maxWidth: 720 }}>
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
           <label>Foreground<input className="button" style={{ width: '100%', marginTop: 4 }} value={fg} onChange={(e) => changeFg(e.target.value)} /></label>

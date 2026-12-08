@@ -34,7 +34,7 @@ export default function EscapePreview({ createClient = createJsonClient }) {
   if (result.status === 'error' || result.status === 'unsupported') message = result.message
 
   return (<>
-    <Workspace title="JSON Escape / Unescape" description={<>Escape plain text for JSON strings, or unescape a JSON string literal. <span className="preview-note">Development preview — not released.</span></>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); void run() } }} toolbar={<>
+    <Workspace title="JSON Escape / Unescape" description={<>Escape plain text for JSON strings, or unescape a JSON string literal.</>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); void run() } }} toolbar={<>
       <label htmlFor="json-string-mode">Mode</label>
       <select id="json-string-mode" className="button" value={mode} onChange={(event) => { revision.current++; client.current?.cancel(); setResult({ status: 'empty' }); setNotice(''); setMode(event.target.value) }}>
         <option value="escape">Escape text</option><option value="unescape">Unescape JSON string</option>

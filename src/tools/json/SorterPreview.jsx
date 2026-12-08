@@ -50,7 +50,7 @@ export default function SorterPreview({ createClient = createJsonClient }) {
   if (result.duplicates?.length) message += ` Warning: ${result.duplicates.length} duplicate key occurrence(s).`
 
   return (<>
-    <Workspace title="JSON Sorter" description={<>Sort JSON object keys locally without changing values. <span className="preview-note">Development preview — not released.</span></>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter' && source.trim()) { event.preventDefault(); void run() } }} toolbar={<>
+    <Workspace title="JSON Sorter" description={<>Sort JSON object keys locally without changing values.</>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter' && source.trim()) { event.preventDefault(); void run() } }} toolbar={<>
       <Button className="button-primary" onClick={() => run()} disabled={!source.trim() || result.status === 'busy'}><ArrowDownAZ size={15} aria-hidden="true" />Sort Keys</Button>
       <label htmlFor="json-sort-order">Order</label>
       <select id="json-sort-order" className="button" value={sort} onChange={(event) => { revision.current++; client.current?.cancel(); setResult({ status: 'empty' }); setNotice(''); setSort(event.target.value) }}>

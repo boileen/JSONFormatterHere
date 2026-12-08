@@ -22,7 +22,7 @@ export default function JsonToYamlPreview() {
   if (result.status === 'error') message = result.message
 
   return (<>
-    <Workspace title="JSON to YAML" description={<>Convert JSON to YAML locally. <span className="preview-note">Development preview — not released.</span></>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); run() } }} toolbar={<>
+    <Workspace title="JSON to YAML" description={<>Convert JSON to YAML locally.</>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); run() } }} toolbar={<>
       <Button className="button-primary" onClick={run} disabled={!source.trim()}>Convert to YAML</Button>
       <Button onClick={() => { setSource(SAMPLE); setResult({ status: 'empty' }); setNotice('') }}><FileJson size={15} aria-hidden="true" />Load Sample</Button>
       <Button onClick={() => { setSource(''); setResult({ status: 'empty' }); setNotice('') }}><Trash2 size={15} aria-hidden="true" />Clear</Button>

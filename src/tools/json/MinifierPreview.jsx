@@ -48,7 +48,7 @@ export default function MinifierPreview({ createClient = createJsonClient }) {
   if (result.duplicates?.length) message += ` Warning: ${result.duplicates.length} duplicate key occurrence(s).`
 
   return (<>
-    <Workspace title="JSON Minifier" description={<>Remove unnecessary whitespace from JSON locally. <span className="preview-note">Development preview — not released.</span></>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter' && source.trim()) { event.preventDefault(); void run() } }} toolbar={<>
+    <Workspace title="JSON Minifier" description={<>Remove unnecessary whitespace from JSON locally.</>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter' && source.trim()) { event.preventDefault(); void run() } }} toolbar={<>
       <Button className="button-primary" onClick={() => run()} disabled={!source.trim() || result.status === 'busy'}><Minimize2 size={15} aria-hidden="true" />Minify JSON</Button>
       {result.status === 'busy' && <Button onClick={() => { revision.current++; client.current?.cancel(); setResult({ status: 'empty' }); setNotice('Minify cancelled. Your input is unchanged.') }}>Cancel</Button>}
     </>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className={`workspace-message status-${result.status}`}>{notice || message}</span>{result.statistics && <div className="workspace-statistics" aria-label="JSON statistics"><span>Input: {result.statistics.inputBytes} bytes</span><span>Output: {result.statistics.outputBytes} bytes</span><span>Nodes: {result.statistics.nodeCount}</span></div>}</div>}>

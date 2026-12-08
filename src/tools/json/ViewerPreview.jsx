@@ -56,7 +56,7 @@ export default function ViewerPreview({ createClient = createJsonClient }) {
   if (parse.duplicates?.length) message += ` Warning: ${parse.duplicates.length} duplicate key occurrence(s).`
 
   return (<>
-    <Workspace title="JSON Tree Viewer" description={<>Explore JSON structure as an interactive tree. <span className="preview-note">Development preview — not released.</span></>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter' && source.trim()) { event.preventDefault(); void run() } }} toolbar={<>
+    <Workspace title="JSON Tree Viewer" description={<>Explore JSON structure as an interactive tree.</>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter' && source.trim()) { event.preventDefault(); void run() } }} toolbar={<>
       <Button className="button-primary" onClick={() => run()} disabled={!source.trim() || parse.status === 'busy' || tree?.status === 'busy'}><ListTree size={15} aria-hidden="true" />Build Tree</Button>
       {(parse.status === 'busy' || tree?.status === 'busy') && <Button onClick={() => { revision.current++; client.current?.cancel(); setParse({ status: 'empty' }); setTree(null); setNotice('Tree build cancelled. Your input is unchanged.') }}>Cancel</Button>}
     </>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className={`workspace-message status-${parse.status}`}>{notice || message}</span>{parse.statistics && <div className="workspace-statistics" aria-label="JSON statistics"><span>Nodes: {parse.statistics.nodeCount}</span><span>Max depth: {parse.statistics.maxDepth}</span></div>}</div>}>

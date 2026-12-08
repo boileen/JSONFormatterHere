@@ -27,7 +27,7 @@ export default function RemoveDuplicatesPreview() {
   async function copyOutput() { try { if (!output) throw new Error(); await navigator.clipboard.writeText(output); setNotice('Copied.') } catch { setNotice('Could not copy.') } }
 
   return (<>
-    <Workspace title="Remove Duplicate Lines" description={<>Remove duplicate lines while keeping the first occurrence. <span className="preview-note">Development preview — not released.</span></>} toolbar={<>
+    <Workspace title="Remove Duplicate Lines" description={<>Remove duplicate lines while keeping the first occurrence.</>} toolbar={<>
       <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><input type="checkbox" checked={caseSensitive} onChange={(e) => { setCaseSensitive(e.target.checked); setOutput(''); setNotice('') }} />Case sensitive</label>
       <Button className="button-primary" onClick={run}>Remove Duplicates</Button>
       <Button onClick={() => { setSource(''); setOutput(''); setNotice('') }}><Trash2 size={15} aria-hidden="true" />Clear</Button>

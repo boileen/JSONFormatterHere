@@ -14,7 +14,7 @@ export default function DateDifferencePreview() {
   }
 
   return (<>
-    <Workspace title="Date Difference" description={<>Calculate the difference between two calendar dates. <span className="preview-note">Development preview — not released.</span></>} toolbar={<Button className="button-primary" onClick={run}>Calculate Difference</Button>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className="workspace-message status-empty">{result?.error || 'Uses calendar dates (not time zones/hours).'}</span></div>}>
+    <Workspace title="Date Difference" description={<>Calculate the difference between two calendar dates.</>} toolbar={<Button className="button-primary" onClick={run}>Calculate Difference</Button>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className="workspace-message status-empty">{result?.error || 'Uses calendar dates (not time zones/hours).'}</span></div>}>
       <div style={{ padding: '1rem', display: 'grid', gap: '1rem', maxWidth: 480 }}>
         <label>Start date<input className="button" style={{ width: '100%', marginTop: 4 }} type="date" value={start} onChange={(e) => { setStart(e.target.value); setResult(null) }} /></label>
         <label>End date<input className="button" style={{ width: '100%', marginTop: 4 }} type="date" value={end} onChange={(e) => { setEnd(e.target.value); setResult(null) }} /></label>

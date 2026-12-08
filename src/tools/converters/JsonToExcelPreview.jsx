@@ -43,7 +43,7 @@ export default function JsonToExcelPreview() {
   }
 
   return (<>
-    <Workspace title="JSON to Excel" description={<>Convert JSON arrays to an Excel workbook locally. <span className="preview-note">Development preview — not released.</span></>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); void run() } }} toolbar={<>
+    <Workspace title="JSON to Excel" description={<>Convert JSON arrays to an Excel workbook locally.</>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); void run() } }} toolbar={<>
       <Button className="button-primary" onClick={() => void run()} disabled={!source.trim() || status === 'busy'}><Download size={15} aria-hidden="true" />Convert & Download XLSX</Button>
       <Button onClick={() => updateSource(SAMPLE)}><FileJson size={15} aria-hidden="true" />Load Sample</Button>
       <Button onClick={() => updateSource('')}><Trash2 size={15} aria-hidden="true" />Clear</Button>

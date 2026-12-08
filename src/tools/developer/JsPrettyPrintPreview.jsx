@@ -22,7 +22,7 @@ export default function JsPrettyPrintPreview() {
   async function copyOutput() { try { if (!output) throw new Error(); await navigator.clipboard.writeText(output); setNotice('Formatted code copied.') } catch { setNotice('Could not copy.') } }
 
   return (<>
-    <Workspace title="JavaScript Pretty Print" description={<>Format JavaScript code locally without executing it. <span className="preview-note">Development preview — not released.</span></>} toolbar={<>
+    <Workspace title="JavaScript Pretty Print" description={<>Format JavaScript code locally without executing it.</>} toolbar={<>
       <Button className="button-primary" onClick={run} disabled={!source.trim()}><Sparkles size={15} aria-hidden="true" />Format JavaScript</Button>
       <Button onClick={() => { setSource(SAMPLE); setOutput(''); setNotice('') }}>Load Sample</Button>
       <Button onClick={() => { setSource(''); setOutput(''); setNotice('') }}><Trash2 size={15} aria-hidden="true" />Clear</Button>

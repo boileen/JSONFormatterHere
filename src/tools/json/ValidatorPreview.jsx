@@ -92,7 +92,7 @@ export default function ValidatorPreview({ createClient = createJsonClient }) {
 
   return (
     <>
-    <Workspace title="JSON Validator" description={<>Check JSON syntax locally in your browser. <span className="preview-note">Development preview — not released.</span></>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter' && source.trim()) { event.preventDefault(); void run() } }} toolbar={<>
+    <Workspace title="JSON Validator" description={<>Check JSON syntax locally in your browser.</>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter' && source.trim()) { event.preventDefault(); void run() } }} toolbar={<>
       <Button className="button-primary" onClick={() => run()} disabled={!source.trim() || result.status === 'busy'}><CheckCircle2 size={15} aria-hidden="true" />Validate JSON</Button>
       {(result.status === 'busy') && <Button onClick={() => { clearTimeout(timer.current); revision.current++; client.current?.cancel(); setResult({ status: 'empty' }); setNotice('Validation cancelled. Your input is unchanged.') }}>Cancel</Button>}
     </>}>

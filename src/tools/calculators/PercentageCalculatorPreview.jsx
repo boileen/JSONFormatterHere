@@ -11,7 +11,7 @@ export default function PercentageCalculatorPreview() {
   const [e, setE] = useState(''); const [f, setF] = useState(''); const [r3, setR3] = useState('')
 
   return (<>
-    <Workspace title="Percentage Calculator" description={<>Common percentage calculations, done locally. <span className="preview-note">Development preview — not released.</span></>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className="workspace-message status-empty">Enter values and calculate.</span></div>}>
+    <Workspace title="Percentage Calculator" description={<>Common percentage calculations, done locally.</>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className="workspace-message status-empty">Enter values and calculate.</span></div>}>
       <div style={{ padding: '1rem', display: 'grid', gap: '1rem' }}>
         <div className="card" style={{ padding: '1rem', display: 'grid', gap: 8 }}>
           <h2 style={{ margin: 0 }}>What is X% of Y?</h2>

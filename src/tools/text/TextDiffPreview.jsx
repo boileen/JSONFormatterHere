@@ -36,7 +36,7 @@ export default function TextDiffPreview() {
   const counts = result?.lines ? { added: result.lines.filter(l => l.kind === 'added').length, removed: result.lines.filter(l => l.kind === 'removed').length } : null
 
   return (<>
-    <Workspace title="Text Diff" description={<>Compare two texts line by line. <span className="preview-note">Development preview — not released.</span></>} toolbar={<>
+    <Workspace title="Text Diff" description={<>Compare two texts line by line.</>} toolbar={<>
       <Button className="button-primary" onClick={run}><GitCompareArrows size={15} aria-hidden="true" />Compare</Button>
       <Button onClick={() => { setLeft(''); setRight(''); setResult(null) }}><Trash2 size={15} aria-hidden="true" />Clear</Button>
     </>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className="workspace-message status-empty">{result?.error || (counts ? `Added: ${counts.added}, removed: ${counts.removed}.` : 'Enter two texts and compare.')}</span></div>}>

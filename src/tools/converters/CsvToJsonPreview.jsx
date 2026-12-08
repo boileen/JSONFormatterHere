@@ -27,7 +27,7 @@ export default function CsvToJsonPreview() {
   if (result.status === 'error') message = result.message
 
   return (<>
-    <Workspace title="CSV to JSON" description={<>Convert CSV rows to JSON locally. <span className="preview-note">Development preview — not released.</span></>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); run() } }} toolbar={<>
+    <Workspace title="CSV to JSON" description={<>Convert CSV rows to JSON locally.</>} onKeyDown={(event) => { if (!event.defaultPrevented && (event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); run() } }} toolbar={<>
       <Button className="button-primary" onClick={run} disabled={!source.trim()}>Convert to JSON</Button>
       <Button onClick={() => { setSource(SAMPLE); setResult({ status: 'empty' }); setNotice('') }}><FileJson size={15} aria-hidden="true" />Load Sample</Button>
       <Button onClick={() => { setSource(''); setResult({ status: 'empty' }); setNotice('') }}><Trash2 size={15} aria-hidden="true" />Clear</Button>
