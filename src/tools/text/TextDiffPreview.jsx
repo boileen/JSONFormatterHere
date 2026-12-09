@@ -15,8 +15,8 @@ export function diffLines(aText, bText) {
   const out = []
   let i = 0, j = 0
   while (i < a.length && j < b.length) {
-    if (out.length >= max) return { error: 'Diff output limit reached (4000 lines shown).' , lines: out }
-    if (a[i] === b[j]) { out.push({ kind: 'same', text: a[i] }); i++; j++ }
+    if (a[i] === b[j]) { i++; j++ }
+    else if (out.length >= max) return { error: 'Diff output limit reached (4000 lines shown).', lines: out }
     else if (dp[i + 1][j] >= dp[i][j + 1]) { out.push({ kind: 'removed', text: a[i++] }) }
     else { out.push({ kind: 'added', text: b[j++] }) }
   }
@@ -44,7 +44,7 @@ export default function TextDiffPreview() {
         <WorkspacePanel title="Original text"><CodeEditor label="Original text" value={left} onChange={(v) => { setLeft(v); setResult(null) }} /></WorkspacePanel>
         <WorkspacePanel title="Changed text"><CodeEditor label="Changed text" value={right} onChange={(v) => { setRight(v); setResult(null) }} /></WorkspacePanel>
       </WorkspacePanels>
-      {result?.lines && <div className="diff-results" aria-label="Text diff result"><table className="diff-table"><thead><tr><th>Type</th><th>Line</th></tr></thead><tbody>{result.lines.map((line, i) => <tr key={i}><td>{line.kind}</td><td><code style={{ whiteSpace: 'pre-wrap' }}>{line.kind === 'added' ? '+ ' : line.kind === 'removed' ? '- ' : '  '}{line.text}</code></td></tr>)}</tbody></table></div>}
+      {result?.lines && <div className="diff-results" aria-label="Text diff result">{result.lines.length ? <table className="diff-table"><thead><tr><th>Type</th><th>Line</th></tr></thead><tbody>{result.lines.map((line, i) => <tr key={i}><td>{line.kind}</td><td><code style={{ whiteSpace: 'pre-wrap' }}>{line.kind === 'added' ? '+ ' : '- '}{line.text}</code></td></tr>)}</tbody></table> : !result.error && <p>No differences found.</p>}</div>}
     </Workspace>
     <aside className="privacy-note"><ShieldCheck size={20} aria-hidden="true" /><div><strong>Local browser processing</strong><p>Comparison runs in your browser.</p></div></aside>
   </>)

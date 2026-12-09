@@ -17,6 +17,19 @@ it('reports additions to an empty document and explicitly flags truncation', () 
   expect(diffLines('', Array(5002).fill('x').join('\n')).error).toMatch(/too large/)
 })
 
+it('shows only differing lines and reports identical text', () => {
+  render(<TextDiffPreview />)
+  fireEvent.change(screen.getByRole('textbox', { name: 'Original text' }), { target: { value: 'shared\nold' } })
+  fireEvent.change(screen.getByRole('textbox', { name: 'Changed text' }), { target: { value: 'shared\nnew' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Compare' }))
+  expect(screen.getByText('- old')).toBeInTheDocument()
+  expect(screen.getByText('+ new')).toBeInTheDocument()
+  expect(screen.queryByText('shared')).not.toBeInTheDocument()
+  fireEvent.change(screen.getByRole('textbox', { name: 'Changed text' }), { target: { value: 'shared\nold' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Compare' }))
+  expect(screen.getByText('No differences found.')).toBeInTheDocument()
+})
+
 it.each([
   [SortLinesPreview, 'Sort Lines', 'Order', 'desc', 'Sorted text output'],
   [WhitespaceRemoverPreview, 'Apply', 'Mode', 'remove-empty-lines', 'Whitespace-cleaned output'],
