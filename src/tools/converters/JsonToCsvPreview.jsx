@@ -32,7 +32,7 @@ export default function JsonToCsvPreview() {
       <Button onClick={() => { setSource(SAMPLE); setResult({ status: 'empty' }); setNotice('') }}><FileJson size={15} aria-hidden="true" />Load Sample</Button>
       <Button onClick={() => { setSource(''); setResult({ status: 'empty' }); setNotice('') }}><Trash2 size={15} aria-hidden="true" />Clear</Button>
     </>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className={`workspace-message status-${result.status}`}>{notice || message}</span></div>}>
-      <WorkspacePanels split={split} onSplit={setSplit}>
+      <WorkspacePanels split={split} onSplit={setSplit} mobileSwitcher>
         <WorkspacePanel title="JSON input"><CodeEditor label="JSON input" value={source} onChange={(v) => { setSource(v); setResult({ status: 'empty' }); setNotice('') }} /></WorkspacePanel>
         <WorkspacePanel title="CSV output" actions={<><Button onClick={copyOutput} disabled={result.status !== 'valid'}><Copy size={15} aria-hidden="true" />Copy Output</Button><Button onClick={downloadOutput} disabled={result.status !== 'valid'}><Download size={15} aria-hidden="true" />Download</Button></>}>
           <CodeEditor label="CSV output" value={output} readOnly />

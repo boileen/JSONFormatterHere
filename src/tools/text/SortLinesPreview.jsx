@@ -33,7 +33,7 @@ export default function SortLinesPreview() {
       <Button className="button-primary" onClick={run}><ArrowDownAZ size={15} aria-hidden="true" />Sort Lines</Button>
       <Button onClick={() => { setSource(''); setOutput(''); setNotice('') }}><Trash2 size={15} aria-hidden="true" />Clear</Button>
     </>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className="workspace-message status-empty">{notice || 'Sort lines alphabetically.'}</span></div>}>
-      <WorkspacePanels split={split} onSplit={setSplit}>
+      <WorkspacePanels split={split} onSplit={setSplit} mobileSwitcher>
         <WorkspacePanel title="Input text"><CodeEditor label="Input text" value={source} onChange={(v) => { setSource(v); setOutput(''); setNotice('') }} /></WorkspacePanel>
         <WorkspacePanel title="Sorted output" actions={<Button onClick={() => void copyOutput()} disabled={!output}><Copy size={15} aria-hidden="true" />Copy Output</Button>}><CodeEditor label="Sorted text output" value={output} readOnly /></WorkspacePanel>
       </WorkspacePanels>

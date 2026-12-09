@@ -48,7 +48,7 @@ export default function JsonToExcelPreview() {
       <Button onClick={() => updateSource(SAMPLE)}><FileJson size={15} aria-hidden="true" />Load Sample</Button>
       <Button onClick={() => updateSource('')}><Trash2 size={15} aria-hidden="true" />Clear</Button>
     </>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className={`workspace-message status-${status}`}>{notice || 'Enter a JSON array of objects or arrays, then download an XLSX file.'}</span></div>}>
-      <WorkspacePanels split={split} onSplit={setSplit}>
+      <WorkspacePanels split={split} onSplit={setSplit} mobileSwitcher>
         <WorkspacePanel title="JSON input"><CodeEditor label="JSON input" value={source} onChange={updateSource} /></WorkspacePanel>
         <WorkspacePanel title="Export details">
           <div style={{ padding: '1rem' }} className="drop-hint">

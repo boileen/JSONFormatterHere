@@ -32,7 +32,7 @@ export default function RemoveDuplicatesPreview() {
       <Button className="button-primary" onClick={run}>Remove Duplicates</Button>
       <Button onClick={() => { setSource(''); setOutput(''); setNotice('') }}><Trash2 size={15} aria-hidden="true" />Clear</Button>
     </>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className="workspace-message status-empty">{notice || 'Keep the first occurrence of each line.'}</span></div>}>
-      <WorkspacePanels split={split} onSplit={setSplit}>
+      <WorkspacePanels split={split} onSplit={setSplit} mobileSwitcher>
         <WorkspacePanel title="Input text"><CodeEditor label="Input text" value={source} onChange={(v) => { setSource(v); setOutput(''); setNotice('') }} /></WorkspacePanel>
         <WorkspacePanel title="Output" actions={<Button onClick={() => void copyOutput()} disabled={!output}><Copy size={15} aria-hidden="true" />Copy Output</Button>}><CodeEditor label="Deduplicated text output" value={output} readOnly /></WorkspacePanel>
       </WorkspacePanels>

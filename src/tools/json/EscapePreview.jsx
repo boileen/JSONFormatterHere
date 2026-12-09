@@ -42,7 +42,7 @@ export default function EscapePreview({ createClient = createJsonClient }) {
       <Button className="button-primary" onClick={() => run()} disabled={result.status === 'busy'}><ArrowLeftRight size={15} aria-hidden="true" />{mode === 'escape' ? 'Escape' : 'Unescape'}</Button>
       {result.status === 'busy' && <Button onClick={() => { revision.current++; client.current?.cancel(); setResult({ status: 'empty' }); setNotice('Operation cancelled. Your input is unchanged.') }}>Cancel</Button>}
     </>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className={`workspace-message status-${result.status}`}>{notice || message}</span></div>}>
-      <WorkspacePanels split={split} onSplit={setSplit}>
+      <WorkspacePanels split={split} onSplit={setSplit} mobileSwitcher>
         <WorkspacePanel title="Input" actions={<><Button onClick={() => updateSource(SAMPLE)}><FileJson size={15} aria-hidden="true" />Load Sample</Button><Button onClick={() => updateSource('')}><Trash2 size={15} aria-hidden="true" />Clear</Button></>}>
           <CodeEditor label={mode === 'escape' ? 'Plain text input' : 'JSON string input'} value={source} onChange={updateSource} diagnostic={result.status === 'invalid' ? result.diagnostic : null} />
           <p className="drop-hint">{mode === 'escape' ? 'The result will be a quoted JSON string literal.' : 'Input should be a quoted JSON string, for example "hello\\nworld".'}</p>

@@ -27,7 +27,7 @@ export default function JsPrettyPrintPreview() {
       <Button onClick={() => { setSource(SAMPLE); setOutput(''); setNotice('') }}>Load Sample</Button>
       <Button onClick={() => { setSource(''); setOutput(''); setNotice('') }}><Trash2 size={15} aria-hidden="true" />Clear</Button>
     </>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className="workspace-message status-empty">{notice || 'Formatting only. Code is not executed.'}</span></div>}>
-      <WorkspacePanels split={split} onSplit={setSplit}>
+      <WorkspacePanels split={split} onSplit={setSplit} mobileSwitcher>
         <WorkspacePanel title="JavaScript input"><CodeEditor label="JavaScript input" value={source} onChange={(v) => { setSource(v); setOutput(''); setNotice('') }} /></WorkspacePanel>
         <WorkspacePanel title="Formatted output" actions={<Button onClick={() => void copyOutput()} disabled={!output}><Copy size={15} aria-hidden="true" />Copy Output</Button>}><CodeEditor label="Formatted JavaScript output" value={output} readOnly /></WorkspacePanel>
       </WorkspacePanels>

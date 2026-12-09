@@ -64,7 +64,7 @@ export default function HashGeneratorPreview() {
       <label className="button" style={{ cursor: 'pointer' }}>Hash File<input className="visually-hidden" type="file" aria-label="Choose file to hash" onChange={(e) => void hashFile(e)} /></label>
       <Button onClick={() => { setSource(''); invalidate() }}><Trash2 size={15} aria-hidden="true" />Clear</Button>
     </>} status={<div className="workspace-status-content"><span role="status" aria-live="polite" className={`workspace-message status-${status}`}>{notice || (status === 'valid' ? `${algo} hash generated locally.` : 'Enter text or choose a local file.')}</span></div>}>
-      <WorkspacePanels split={split} onSplit={setSplit}>
+      <WorkspacePanels split={split} onSplit={setSplit} mobileSwitcher>
         <WorkspacePanel title="Input text"><CodeEditor label="Text input" value={source} onChange={(v) => { setSource(v); invalidate() }} /></WorkspacePanel>
         <WorkspacePanel title="Hash output" actions={<Button onClick={() => void copyOutput()} disabled={!output}><Copy size={15} aria-hidden="true" />Copy Hash</Button>}><CodeEditor label="Hash output" value={output} readOnly /></WorkspacePanel>
       </WorkspacePanels>
