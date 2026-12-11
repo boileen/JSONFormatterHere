@@ -64,4 +64,15 @@ describe('app shell', () => {
     renderApp('/not-a-real-route')
     expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
   })
+
+  it.each([
+    ['/privacy-policy', 'Privacy Policy'],
+    ['/terms-and-conditions', 'Terms and Conditions'],
+    ['/about', 'About JSONFormatterHere'],
+    ['/contact', 'Contact'],
+  ])('renders the information page at %s', (path, title) => {
+    renderApp(path)
+    expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument()
+    expect(within(screen.getByRole('navigation', { name: 'Footer' })).getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', '/privacy-policy')
+  })
 })

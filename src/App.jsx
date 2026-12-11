@@ -5,6 +5,7 @@ import { Button, Card, Status, TextInput } from './components/ui.jsx'
 import { categories, getLaunchTools, getVisibleTools, searchVisibleTools, tools } from './registry/tools.js'
 import Directory from './components/Directory.jsx'
 import CategoryNavigation from './components/CategoryNavigation.jsx'
+import InformationPage from './pages/InformationPages.jsx'
 
 // Assessment builds are isolated from the ordinary production build and must
 // never be deployed. They let us test unreleased tools after bundling.
@@ -174,6 +175,10 @@ export default function App() {
         <Route path="/all-tools" element={<Directory />} />
         <Route path="/blog" element={<Suspense fallback={<p>Loading…</p>}><DraftBlogDirectory /></Suspense>} />
         <Route path="/blog/:slug" element={<Suspense fallback={<p>Loading…</p>}><DraftBlogArticle /></Suspense>} />
+        <Route path="/privacy-policy" element={<InformationPage page="privacy" />} />
+        <Route path="/terms-and-conditions" element={<InformationPage page="terms" />} />
+        <Route path="/about" element={<InformationPage page="about" />} />
+        <Route path="/contact" element={<InformationPage page="contact" />} />
         {FormatterPreview && <Route path="/dev/json-formatter" element={<Suspense fallback={<p>Loading development preview…</p>}><FormatterPreview /></Suspense>} />}
         {ValidatorPreview && <Route path="/dev/json-validator" element={<Suspense fallback={<p>Loading development preview…</p>}><ValidatorPreview /></Suspense>} />}
         {RepairPreview && <Route path="/dev/json-repair" element={<Suspense fallback={<p>Loading development preview…</p>}><RepairPreview /></Suspense>} />}
@@ -209,7 +214,7 @@ export default function App() {
         <Route path="*" element={<Card className="notice"><h1>Page not found</h1><p>This page is not available.</p><Link to="/">Return home</Link></Card>} />
         </Routes>
       </main>
-      <footer className="site-footer"><div className="site-footer-inner"><strong>JSONFormatterHere</strong><nav aria-label="Footer"><Link to="/blog">Blog</Link></nav><span>Local browser tools.</span></div></footer>
+      <footer className="site-footer"><div className="site-footer-inner"><strong>JSONFormatterHere</strong><nav aria-label="Footer"><Link to="/blog">Blog</Link><Link to="/about">About</Link><Link to="/contact">Contact</Link><Link to="/privacy-policy">Privacy Policy</Link><Link to="/terms-and-conditions">Terms and Conditions</Link></nav><span>Local browser tools.</span></div></footer>
       <dialog ref={dialog} className={`overlay ${overlay === 'navigation' ? 'drawer' : ''}`} onClose={handleClose} aria-labelledby="overlay-title">
         <div className="overlay-heading">
           <h2 id="overlay-title">{overlay === 'navigation' ? 'Navigation' : 'Search tools'}</h2>
