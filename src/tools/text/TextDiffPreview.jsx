@@ -5,11 +5,11 @@ import CodeEditor from '../../components/CodeEditor.jsx'
 import { GitCompareArrows, ShieldCheck, Trash2 } from 'lucide-react'
 
 export function diffLines(aText, bText) {
-  if (aText.length + bText.length > 5 * 1024 * 1024) return { error: 'Input exceeds the 5,242,880 UTF-16 code unit limit for this preview.' }
+  if (aText.length + bText.length > 5 * 1024 * 1024) return { error: 'Input exceeds the 5,242,880 UTF-16 code unit limit.' }
   const a = aText === '' ? [] : aText.split(/\r\n|\r|\n/)
   const b = bText === '' ? [] : bText.split(/\r\n|\r|\n/)
   const max = 4000
-  if (a.length > 5000 || b.length > 5000 || (a.length + 1) * (b.length + 1) > 2_000_000) return { error: 'Input is too large for this line-diff preview (limit based on line count).' }
+  if (a.length > 5000 || b.length > 5000 || (a.length + 1) * (b.length + 1) > 2_000_000) return { error: 'Input is too large to compare (limit based on line count).' }
   const dp = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0))
   for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1])
   const out = []

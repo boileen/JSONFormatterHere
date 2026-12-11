@@ -120,7 +120,7 @@ export default function FormatterPreview({ createClient = createJsonClient }) {
       return
     }
     if (file.size > MAX_FILE_BYTES) {
-      setNotice('File is over the 5 MiB preview limit. Choose a smaller file or paste a section. Your existing input is unchanged.')
+      setNotice('File is over the 5 MiB limit. Choose a smaller file or paste a section. Your existing input is unchanged.')
       return
     }
     setNotice('Opening local file...')

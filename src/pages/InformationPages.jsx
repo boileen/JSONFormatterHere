@@ -16,7 +16,7 @@ const pages = {
       <h2>Hosting and technical information</h2>
       <p>Loading the site requires requests to its hosting and infrastructure providers. Those providers may receive technical information such as your IP address, request details, and browser information and may retain logs under their own practices.</p>
       <h2>Google tag and cookies</h2>
-      <p>The site loads a Google tag container from Google. Google receives network information when your browser requests it. Depending on the tags configured in that container, additional information may be collected or cookies or similar technologies may be used. The specific tags, data collected, purposes, retention, and consent requirements must be reviewed with the container configuration before this policy can be finalized.</p>
+      <p>The site uses a Google tag container and Google Analytics to help understand site usage. Google receives network information when your browser requests the tag. Google Analytics may collect information about your visits and device and may use cookies or similar technologies, depending on its configuration. Your browser settings can help you manage cookies. For questions about these technologies or your information, contact {contact}.</p>
       <h2>Contact and your information</h2>
       <p>You can contact us at {contact} with questions or requests about personal information. We will consider requests in accordance with applicable law. Do not include sensitive information in your initial message.</p>
       <h2>Changes</h2>

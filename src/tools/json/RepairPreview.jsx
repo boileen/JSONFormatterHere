@@ -47,7 +47,7 @@ export default function RepairPreview({ createClient = createJsonClient }) {
     if (files.length !== 1) { setNotice('Choose one .json file. Your existing input is unchanged.'); return }
     const file = files[0]
     if (!file.name.toLowerCase().endsWith('.json')) { setNotice('Choose a .json file. Your existing input is unchanged.'); return }
-    if (file.size > MAX_FILE_BYTES) { setNotice('File exceeds the 5 MiB preview limit. Your existing input is unchanged.'); return }
+    if (file.size > MAX_FILE_BYTES) { setNotice('File exceeds the 5 MiB limit. Your existing input is unchanged.'); return }
     setNotice('Opening local file...')
     try {
       const text = new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer())
